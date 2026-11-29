@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="CricketScorer.Api/CricketScorer.Api.csproj" />
+  <Project Path="CricketScorer.Domain/CricketScorer.Domain.csproj" />
+  <Project Path="CricketScorer.Infrastructure/CricketScorer.Infrastructure.csproj" />
+  <Project Path="CricketScorer.Tests/CricketScorer.Tests.csproj" />
+</Solution>

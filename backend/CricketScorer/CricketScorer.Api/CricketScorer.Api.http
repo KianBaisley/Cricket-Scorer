@@ -1,0 +1,6 @@
+@CricketScorer.Api_HostAddress = http://localhost:5145
+
+GET {{CricketScorer.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
