@@ -4,7 +4,7 @@ using System.Text;
 
 namespace CricketScorer.Domain;
 
-public record InningsState( // Record for the state of an innings in a cricket match
+public record InningsState( // Record for the state of an innings in a cricket match (It is used to represent the current state of an innings, including total runs, wickets, legal balls, and the current striker and non-striker.)
     int TotalRuns, 
     int Wickets,
     int LegalBalls, 

@@ -10,7 +10,7 @@ namespace CricketScorer.Domain;
 // - Runs run = RunsOffBat + ExtraRuns
 
 public record Delivery( // Record for a single delivery in a cricket match
-    int BatterId,
+    int StrikerId,
     int NonStrikerId,
     int BowlerId,
     int RunsOffBat = 0,

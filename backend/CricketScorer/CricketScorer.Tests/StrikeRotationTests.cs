@@ -7,7 +7,7 @@ public class StrikeRotationTests // Class name should reflect the purpose of the
     {
         var deliveries = new[] // Use an array to hold the deliveries for clarity
         {
-            new Delivery(BatterId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 1) // Create a delivery with 1 run off the bat
+            new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 1) // Create a delivery with 1 run off the bat
         };
 
         var state = InningsCalculator.Calculate(deliveries, maxOvers: 20); // Call the Calculate method to process the deliveries. (var state is for storing the result of the calculation)
