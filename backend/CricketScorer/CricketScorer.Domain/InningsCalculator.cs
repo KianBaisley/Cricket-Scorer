@@ -26,6 +26,8 @@ public static class InningsCalculator // Static class for calculating the state 
 
             totalRuns += delivery.RunsOffBat; // Add the runs scored off the bat to the total runs
 
+            legalBalls++; // Increment the legal balls count for each delivery processed
+
             if (delivery.RunsOffBat % 2 != 0) // If the runs scored off the bat is odd, swap the striker and non-striker
             {
                 (strikerId, nonStrikerId) = (nonStrikerId, strikerId); // C# Swap Tuple Syntax

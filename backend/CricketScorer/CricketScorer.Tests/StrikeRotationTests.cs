@@ -2,7 +2,7 @@
 
 public class StrikeRotationTests // Class name should reflect the purpose of the test
 {
-    [Fact] 
+    [Fact] // Attribute to indicate that this is a test method
     public void SingleOffTheBat_AddsOneRun_AndSwapsStrike() // Test method name should describe the scenario being tested
     {
         var deliveries = new[] // Use an array to hold the deliveries for clarity

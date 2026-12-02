@@ -9,7 +9,7 @@ namespace CricketScorer.Domain;
 // - ExtraRuns = additional runs run (beyond the penalty for wides/no-balls; all runs for byes/leg-byes).
 // - Runs run = RunsOffBat + ExtraRuns
 
-public record Delivery( // Record for a single delivery in a cricket match
+public record Delivery( // Record for a single delivery in a cricket match 
     int StrikerId,
     int NonStrikerId,
     int BowlerId,
