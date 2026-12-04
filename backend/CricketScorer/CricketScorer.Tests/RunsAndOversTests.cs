@@ -29,13 +29,28 @@ namespace CricketScorer.Tests
         {
             var deliveries = new[] // Use an array to hold the deliveries for clarity 
             {
-                new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: runs),
+                new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: runs), // Creates a delivery with runs off the bat based on the parameterized input
             };
 
-             var state = InningsCalculator.Calculate(deliveries, maxOvers: 20); 
+             var state = InningsCalculator.Calculate(deliveries, maxOvers: 20); // Call the Calculate method to process the deliveries. (var state is for storing the result of the calculation) 
 
-            Assert.Equal(runs, state.TotalRuns); 
+            Assert.Equal(runs, state.TotalRuns); // Assert that the total runs is equal to the runs scored off the bat
         }
 
+        [Theory]
+        [InlineData(1, "0.1")]
+        [InlineData(6, "1.0")]
+        [InlineData(10, "1.4")]
+        [InlineData(5, "0.5")]
+        public void Overs_ShouldBeCalculatedCorrectly(int balls, string oversExpected)
+        {
+            var delivery = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 0);
+
+            var deliveries = Enumerable.Repeat(delivery, balls);
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(oversExpected, state.Overs);
+        }
     }
 }
