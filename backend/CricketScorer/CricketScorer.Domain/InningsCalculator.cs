@@ -32,7 +32,7 @@ public static class InningsCalculator // Static class for calculating the state 
             if (delivery.RunsOffBat % 2 != 0) // If the runs scored off the bat is odd, swap the striker and non-striker
             {
                 (strikerId, nonStrikerId) = (nonStrikerId, strikerId); // C# Swap Tuple Syntax
-            }   
+            }
 
             if (legalBalls % 6 == 0) // If the number of legal balls is a multiple of 6, swap the striker and non-striker to reflect the end of an over
 
