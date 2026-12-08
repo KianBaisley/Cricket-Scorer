@@ -34,6 +34,11 @@ public static class InningsCalculator // Static class for calculating the state 
                 (strikerId, nonStrikerId) = (nonStrikerId, strikerId); // C# Swap Tuple Syntax
             }   
 
+            if (legalBalls % 6 == 0)
+            {
+                (strikerId, nonStrikerId) = (nonStrikerId, strikerId); // C# Swap Tuple Syntax
+            }
+
         }
 
         return new InningsState(totalRuns, wickets, legalBalls, strikerId, nonStrikerId); // Return a new InningsState object with the calculated values
