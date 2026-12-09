@@ -1,4 +1,5 @@
 ﻿using CricketScorer.Domain;
+using static CricketScorer.Tests.DeliveryBuilder; // call the DeliveryBuilder class to use the Dot and Runs helper methods
 
 namespace CricketScorer.Tests
 {
@@ -9,8 +10,8 @@ namespace CricketScorer.Tests
         {
             var deliveries = new[] // Use an array to hold the deliveries for clarity
             {
-            new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 1) // Create a delivery with 1 run off the bat
-        };
+                Runs(1) // Calling Runs helper methodn to create a delivery where a single is run
+            };
 
             var state = InningsCalculator.Calculate(deliveries, maxOvers: 20); // Call the Calculate method to process the deliveries. (var state is for storing the result of the calculation)
 
@@ -23,7 +24,7 @@ namespace CricketScorer.Tests
         [Fact]
         public void SixDotBalls_OtherBatterFacesNextOver() // Six dot balls (no runs scored) should result in the other batter facing the next over
         {
-            var dotBall = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 0); // Create a delivery with 0 runs off the bat
+            var dotBall = Dot(); // Create a dot ball delivery 
 
             var deliveries = Enumerable.Repeat(dotBall, 6); // Create a sequence of deliveries by repeating the same delivery for 6 balls (a complete over)
 
@@ -38,9 +39,9 @@ namespace CricketScorer.Tests
         [Fact]
         public void FiveDotsThenSingle_StrikeReturnsToOriginalStriker() // Five dot balls followed by a single run should result in the original striker facing the next delivery
         {
-            var dotBall = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 0); // Create a delivery with 0 runs off the bat (dot ball)
+            var dotBall = Dot(); // Create a delivery using the Dot helper method to create a delivery with 0 runs off the bat (dot ball
 
-            var singleRun = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 1); // Create a delivery with 1 run off the bat (single run)
+            var singleRun = Runs(1); // Create a delivery using the Runs helper method to create a delivery with 1 run off the bat
 
             var deliveries = Enumerable.Repeat(dotBall, 5) // Create a sequence of deliveries by repeating the dot ball for 5 balls
                                        .Append(singleRun); // Append the single run delivery to the sequence of dot balls
@@ -56,9 +57,9 @@ namespace CricketScorer.Tests
         [Fact]
         public void FiveDotsThenFour_NonStrikerFacesNextOver()
         {
-            var dotBall = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 0); // Create a delivery with 0 runs off the bat (dot ball)
+            var dotBall = Dot(); // Create a delivery with 0 runs off the bat (dot ball)
 
-            var four = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 4);
+            var four = Runs(4);
 
             var deliveries = Enumerable.Repeat(dotBall, 5) // Create a sequence of deliveries by repeating the dot ball for 5 balls
                                        .Append(four); // Append the four run delivery to the sequence of dot balls
@@ -72,7 +73,7 @@ namespace CricketScorer.Tests
         [Fact]
         public void TwelveDotBalls_StrikeGoesBackToTheOriginalBatter()
         {
-            var dotBall = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 0); // Create a delivery with 0 runs off the bat (dot ball)
+            var dotBall = Dot(); // Create a delivery with 0 runs off the bat (dot ball)
 
             var deliveries = Enumerable.Repeat(dotBall, 12); // Create a sequence of deliveries by repeating the dot ball for 12 balls (two complete overs)
 
