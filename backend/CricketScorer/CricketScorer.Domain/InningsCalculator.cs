@@ -11,11 +11,12 @@ public static class InningsCalculator // Static class for calculating the state 
     // Calculates the state of an innings based on the deliveries and the maximum number of overs. It uses the deliveries to calculate the total runs, wickets, legal balls, and the current striker and non-striker. The maxOvers parameter is used to determine if the innings has ended due to reaching the maximum number of overs.
 
     {
-        int totalRuns = 0;        // Initialize total runs to 0
-        int wickets = 0;          // Initialize wickets to 0
-        int legalBalls = 0;       // Initialize legal balls to 0
-        int? strikerId = null;    // Initialize strikerId to null
-        int? nonStrikerId = null; //Initialize nonStrikerId to null
+        // Initialize variables to keep track of the total runs, wickets, legal balls, and the current striker and non-striker
+        int totalRuns = 0;        
+        int wickets = 0;          
+        int legalBalls = 0;       
+        int? strikerId = null;    
+        int? nonStrikerId = null; 
 
         foreach (var delivery in deliveries) // Loop through each delivery in the deliveries collection
         {
@@ -25,21 +26,29 @@ public static class InningsCalculator // Static class for calculating the state 
                 nonStrikerId = delivery.NonStrikerId; // Set nonStrikerId to the NonStrikerId of the first delivery
             }
 
+            bool isLegalBall = delivery.Extra != ExtraType.Wide;
+
             totalRuns += delivery.RunsOffBat; // Add the runs scored off the bat to the total runs
 
-            legalBalls++; // Increment the legal balls count for each delivery processed
+            if (delivery.Extra == ExtraType.Wide)
+            {
+                totalRuns++; // Increment total runs by 1 for a wide delivery
+            }
+
+            if (isLegalBall)
+            {
+                legalBalls++; // Increment the legal balls count for each delivery processed
+            }
 
             if (delivery.RunsOffBat % 2 != 0) // If the runs scored off the bat is odd, swap the striker and non-striker
             {
                 (strikerId, nonStrikerId) = (nonStrikerId, strikerId); // C# Swap Tuple Syntax
             }
 
-            if (legalBalls % 6 == 0) // If the number of legal balls is a multiple of 6, swap the striker and non-striker to reflect the end of an over
-
+            if (legalBalls % 6 == 0 && isLegalBall) // If the number of legal balls is a multiple of 6, swap the striker and non-striker to reflect the end of an over
             {
                 (strikerId, nonStrikerId) = (nonStrikerId, strikerId); // C# Swap Tuple Syntax
             }
-
         }
 
         return new InningsState(totalRuns, wickets, legalBalls, strikerId, nonStrikerId); // Return a new InningsState object with the calculated values
