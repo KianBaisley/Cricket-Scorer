@@ -28,7 +28,9 @@ public static class InningsCalculator // Static class for calculating the state 
 
             bool isLegalBall = delivery.Extra != ExtraType.Wide;
 
-            totalRuns += delivery.RunsOffBat; // Add the runs scored off the bat to the total runs
+            int runsActuallyRun = delivery.ExtraRuns + delivery.RunsOffBat;
+
+            totalRuns += runsActuallyRun; // Add the runs scored off the bat to the total runs
 
             if (delivery.Extra == ExtraType.Wide)
             {
@@ -40,7 +42,7 @@ public static class InningsCalculator // Static class for calculating the state 
                 legalBalls++; // Increment the legal balls count for each delivery processed
             }
 
-            if (delivery.RunsOffBat % 2 != 0) // If the runs scored off the bat is odd, swap the striker and non-striker
+            if (runsActuallyRun % 2 != 0) // If the runs actually run is odd, swap the striker and non-striker
             {
                 (strikerId, nonStrikerId) = (nonStrikerId, strikerId); // C# Swap Tuple Syntax
             }

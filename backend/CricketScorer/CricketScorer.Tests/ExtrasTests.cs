@@ -51,6 +51,35 @@ namespace CricketScorer.Tests
             Assert.Equal(2, state.StrikerId);
             Assert.Equal(1, state.NonStrikerId);
         }
+
+        [Fact]
+        public void WideWithTwoRunsRun_AddsPenaltyRuns_AndIsNotLegalBall() // A wide delivery with two runs run should add three runs to the total (1 for the wide and 2 for the runs run) and not count as a legal ball
+        {
+            var deliveries = new[]
+            {
+                Wide(2) // Create a wide delivery with 2 extra runs ran
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(0, state.LegalBalls); 
+            Assert.Equal(3, state.TotalRuns);
+        }
+
+        [Fact] 
+        public void WideWithOneRunRun_BattersMustSwapStrike()
+        {
+            var deliveries = new[]
+            {
+                Wide(1)
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(2, state.StrikerId);
+            Assert.Equal(1, state.NonStrikerId);
+
+        }
     }
 
 
