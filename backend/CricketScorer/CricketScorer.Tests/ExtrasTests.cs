@@ -1,4 +1,6 @@
 ﻿using CricketScorer.Domain;
+using static CricketScorer.Tests.DeliveryBuilder;
+
 
 namespace CricketScorer.Tests
 {
@@ -9,7 +11,7 @@ namespace CricketScorer.Tests
         {
             var deliveries = new[]
             {
-                new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, Extra: ExtraType.Wide)
+                Wide() // Create a wide delivery using the DeliveryBuilder's Wide method
             };
 
             var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
@@ -24,7 +26,7 @@ namespace CricketScorer.Tests
         {
             var deliveries = new[]
             {
-                new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, Extra: ExtraType.Wide) 
+                Wide() 
             };
 
             var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
@@ -37,9 +39,9 @@ namespace CricketScorer.Tests
         [Fact]
         public void SixDots_ThenWideAtStartOfNextOver_StrikeDoesNotChange()
         {
-            var dotBall = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: 0); // Create a delivery with 0 runs off the bat
+            var dotBall = Dot(); // Create a delivery with 0 runs off the bat
 
-            var wideBall = new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, Extra:ExtraType.Wide); // Create a delivery with a wide ball
+            var wideBall = Wide(); // Create a delivery with a wide ball
 
             var deliveries = Enumerable.Repeat(dotBall, 6) // Create a sequence of deliveries by repeating the same delivery for 6 balls (a complete over)  
                                        .Append(wideBall);

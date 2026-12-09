@@ -8,7 +8,7 @@ namespace CricketScorer.Tests
 
         public static Delivery Runs(int runs) => new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, RunsOffBat: runs); // Method to create a delivery with a specified number of runs off the bat. It uses default values for StrikerId, NonStrikerId, and BowlerId for simplicity in tests.
 
-
+        public static Delivery Wide(int extraRuns = 0) => new Delivery(StrikerId: 1, NonStrikerId: 2, BowlerId: 11, Extra: ExtraType.Wide, ExtraRuns: extraRuns); // Method to create a wide delivery with an optional number of extra runs. It uses default values for StrikerId, NonStrikerId, and BowlerId for simplicity in tests.
     }
 
 }
