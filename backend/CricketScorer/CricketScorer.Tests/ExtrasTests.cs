@@ -14,10 +14,10 @@ namespace CricketScorer.Tests
                 Wide() // Create a wide delivery using the DeliveryBuilder's Wide method
             };
 
-            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20); // Calculate the state of the innings after processing the deliveries, with a maximum of 20 overs. This is so we can do the assertions below to check if the wide delivery was handled correctly.
 
-            Assert.Equal(1, state.TotalRuns);
-            Assert.Equal(0, state.LegalBalls);
+            Assert.Equal(1, state.TotalRuns); // Assert that the total runs after the wide delivery is 1
+            Assert.Equal(0, state.LegalBalls); // Assert that the number of legal balls bowled is 0, since a wide delivery does not count as a legal ball
 
         }
 
@@ -78,6 +78,21 @@ namespace CricketScorer.Tests
 
             Assert.Equal(2, state.StrikerId);
             Assert.Equal(1, state.NonStrikerId);
+
+        }
+
+        [Fact]
+        public void NoBalLAddsOneRun_AndIsNotALegalBall()
+        {
+            var deliveries = new[]
+            {
+                NoBall()
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(1, state.TotalRuns);
+            Assert.Equal(0, state.LegalBalls);
 
         }
     }

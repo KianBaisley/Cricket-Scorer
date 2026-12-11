@@ -12,11 +12,11 @@ public static class InningsCalculator // Static class for calculating the state 
 
     {
         // Initialize variables to keep track of the total runs, wickets, legal balls, and the current striker and non-striker
-        int totalRuns = 0;        
-        int wickets = 0;          
-        int legalBalls = 0;       
-        int? strikerId = null;    
-        int? nonStrikerId = null; 
+        int totalRuns = 0;
+        int wickets = 0;
+        int legalBalls = 0;
+        int? strikerId = null;
+        int? nonStrikerId = null;
 
         foreach (var delivery in deliveries) // Loop through each delivery in the deliveries collection
         {
@@ -26,18 +26,18 @@ public static class InningsCalculator // Static class for calculating the state 
                 nonStrikerId = delivery.NonStrikerId; // Set nonStrikerId to the NonStrikerId of the first delivery
             }
 
-            bool isLegalBall = delivery.Extra != ExtraType.Wide;
+            bool isLegalBall = delivery.Extra != ExtraType.Wide && delivery.Extra != ExtraType.NoBall; // Determine if the delivery is a legal ball (not a wide or no-ball)
 
-            int runsActuallyRun = delivery.ExtraRuns + delivery.RunsOffBat;
+            int runsActuallyRun = delivery.ExtraRuns + delivery.RunsOffBat; // Calculate the total runs scored off the delivery, including runs off the bat and extra runs (if any)
 
             totalRuns += runsActuallyRun; // Add the runs scored off the bat to the total runs
 
-            if (delivery.Extra == ExtraType.Wide)
+            if (delivery.Extra == ExtraType.Wide || delivery.Extra == ExtraType.NoBall) // If the delivery is a wide or no-ball, add 1 run to the total runs for the penalty
             {
-                totalRuns++; // Increment total runs by 1 for a wide delivery
+                totalRuns++; // Increment total runs by 1 for a wide or no-ball delivery
             }
-
-            if (isLegalBall)
+             
+            if (isLegalBall) // If the delivery is a legal ball, increment the legal balls count
             {
                 legalBalls++; // Increment the legal balls count for each delivery processed
             }
