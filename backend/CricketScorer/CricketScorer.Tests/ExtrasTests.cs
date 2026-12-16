@@ -1,4 +1,5 @@
 ﻿using CricketScorer.Domain;
+using System.Net.WebSockets;
 using static CricketScorer.Tests.DeliveryBuilder;
 
 
@@ -67,11 +68,11 @@ namespace CricketScorer.Tests
         }
 
         [Fact] 
-        public void WideWithOneRunRun_BattersMustSwapStrike()
+        public void WideWithOneRunRun_BattersMustSwapStrike() 
         {
             var deliveries = new[]
             {
-                Wide(1)
+                Wide(1) // Create a wide delivery with 1 extra run ran
             };
 
             var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
@@ -82,11 +83,11 @@ namespace CricketScorer.Tests
         }
 
         [Fact]
-        public void NoBalLAddsOneRun_AndIsNotALegalBall()
+        public void NoBallAddsOneRun_AndIsNotALegalBall() 
         {
-            var deliveries = new[]
+            var deliveries = new[] 
             {
-                NoBall()
+                NoBall() // Create a no-ball delivery using the DeliveryBuilder's NoBall method
             };
 
             var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
@@ -95,6 +96,56 @@ namespace CricketScorer.Tests
             Assert.Equal(0, state.LegalBalls);
 
         }
+
+        [Fact]
+        public void NoBallPlusFourOffTheBat_ShouldAddUptoFiveRuns()
+        {
+            var deliveries = new[]
+            {
+                NoBall(batRuns: 4) // Create a no-ball delivery with 4 runs off the bat using the DeliveryBuilder's NoBall method
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(5, state.TotalRuns); // (1 for the no-ball and 4 for the runs off the bat)
+            Assert.Equal(0, state.LegalBalls); // A no-ball does not count as a legal ball
+            Assert.Equal(1, state.StrikerId);  
+            Assert.Equal(2, state.NonStrikerId);
+
+        }
+
+        [Fact]
+        public void NoBallPlusOneRunOffTheBat_ShouldAddUpToTwoRuns()
+        {
+            var deliveries = new[]
+            {
+                NoBall(batRuns: 1) // Create a no-ball delivery with 1 run off the bat using the DeliveryBuilder's NoBall method
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(2, state.TotalRuns); // (1 for the no-ball and 1 for the runs off the bat)
+            Assert.Equal(0, state.LegalBalls);
+            Assert.Equal(2, state.StrikerId);
+            Assert.Equal(1, state.NonStrikerId);
+        }
+
+        [Fact]
+        public void SixDotsThenANoBall_StrikeRemainsTheSame()
+        {
+            var dotBall = Dot(); 
+
+            var noBall = NoBall(); 
+
+            var deliveries = Enumerable.Repeat(dotBall, 6)
+                                       .Append(noBall); // Create a sequence of deliveries by repeating the same delivery for 6 balls (a complete over) and then appending a no-ball delivery
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(2, state.StrikerId); 
+            Assert.Equal(1, state.NonStrikerId);
+        }
+        
     }
 
 
