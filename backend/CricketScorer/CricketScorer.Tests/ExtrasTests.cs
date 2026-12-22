@@ -145,7 +145,54 @@ namespace CricketScorer.Tests
             Assert.Equal(2, state.StrikerId); 
             Assert.Equal(1, state.NonStrikerId);
         }
-        
+
+        [Fact]
+        public void ByeOfTwo_AddsTwoRuns_CountsAsLegalBall_StrikeRemainsTheSame()
+        {
+            var deliveries = new[]
+            {
+                Bye(runs: 2) // Create a bye delivery with 2 runs using the DeliveryBuilder's Bye method
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(2, state.TotalRuns);
+            Assert.Equal(1, state.LegalBalls);
+            Assert.Equal(1, state.StrikerId);
+            Assert.Equal(2, state.NonStrikerId);
+        }
+
+        [Fact]
+        public void LegByeOfTwo_AddsTwoRuns_CountsAsLegalBall_StrikeRemainsTheSame()
+        {
+            var deliveries = new[]
+            {
+                LegBye(runs: 2) // Create a leg bye delivery with 2 runs using the DeliveryBuilder's Bye method
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(2, state.TotalRuns);
+            Assert.Equal(1, state.LegalBalls);
+            Assert.Equal(1, state.StrikerId);
+            Assert.Equal(2, state.NonStrikerId);
+        }
+
+        [Fact]
+        public void ByeOffOne_AddsOneRuns_CountsAsLegalBall_BattersSwapStrike()
+        {
+            var deliveries = new[]
+            {
+                Bye(runs: 1) // Create a bye delivery with 1 runs using the DeliveryBuilder's Bye method
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(1, state.TotalRuns);
+            Assert.Equal(1, state.LegalBalls);
+            Assert.Equal(2, state.StrikerId);
+            Assert.Equal(1, state.NonStrikerId); 
+        }
     }
 
 
