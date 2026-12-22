@@ -193,6 +193,43 @@ namespace CricketScorer.Tests
             Assert.Equal(2, state.StrikerId);
             Assert.Equal(1, state.NonStrikerId); 
         }
+
+        [Fact]
+        public void FiveDotsThenABye_StrikeRemainsToOriginalStriker()
+        {
+            var dotBall = Dot();
+
+            var bye = Bye(runs: 1);
+
+            var deliveries = Enumerable.Repeat(dotBall, 5).Append(bye);
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(1, state.StrikerId);
+            Assert.Equal(2, state.NonStrikerId);
+        }
+
+        [Fact]
+        public void WideInOver_OverStillNeedsSixLegalBalls_AndEndsOnSixthLegalBall()
+        {
+            var dotBall = Dot();
+
+            var wideBall = Wide();
+
+            var deliveries = Enumerable.Repeat(dotBall, 5)
+                                       .Append(wideBall)
+                                       .Append(dotBall);
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(6, state.LegalBalls);
+            Assert.Equal("1.0", state.Overs);
+            Assert.Equal(2, state.StrikerId);
+            Assert.Equal(1, state.NonStrikerId);
+        }
+        
+
+
     }
 
 
