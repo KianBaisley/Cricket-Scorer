@@ -13,6 +13,7 @@ public static class InningsCalculator // Static class for calculating the state 
     {
         // Initialize variables to keep track of the total runs, wickets, legal balls, and the current striker and non-striker
         int totalRuns = 0;
+        int wides = 0;
         int wickets = 0;
         int legalBalls = 0;
         int? strikerId = null;
@@ -37,6 +38,11 @@ public static class InningsCalculator // Static class for calculating the state 
                 totalRuns++; // Increment total runs by 1 for a wide or no-ball delivery
             }
              
+            if (delivery.Extra == ExtraType.Wide)
+            {
+                wides += 1 + runsActuallyRun;
+            }
+
             if (isLegalBall) // If the delivery is a legal ball, increment the legal balls count
             {
                 legalBalls++; // Increment the legal balls count for each delivery processed
@@ -53,6 +59,6 @@ public static class InningsCalculator // Static class for calculating the state 
             }
         }
 
-        return new InningsState(totalRuns, wickets, legalBalls, strikerId, nonStrikerId); // Return a new InningsState object with the calculated values
+        return new InningsState(totalRuns, wickets, legalBalls, strikerId, nonStrikerId, wides); // Return a new InningsState object with the calculated values
     }
 }

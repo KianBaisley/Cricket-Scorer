@@ -227,7 +227,19 @@ namespace CricketScorer.Tests
             Assert.Equal(2, state.StrikerId);
             Assert.Equal(1, state.NonStrikerId);
         }
-        
+
+        [Fact]
+        public void WideOfTwo_AllThreeRunsCountAsWides()
+        {
+            var deliveries = new[]
+            {
+                Wide(2)
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(3, state.Wides);
+        }
 
 
     }
