@@ -10,7 +10,8 @@ public record InningsState( // Record for the state of an innings in a cricket m
     int LegalBalls, 
     int? StrikerId,
     int? NonStrikerId,
-    int Wides) 
+    int Wides,
+    int NoBalls) 
 {
     public string Overs => $"{LegalBalls / 6}.{LegalBalls % 6}"; // Returns the overs in the format "X.Y" where X is the number of completed overs and Y is the number of balls in the current over
 }

@@ -241,6 +241,20 @@ namespace CricketScorer.Tests
             Assert.Equal(3, state.Wides);
         }
 
+        [Fact]
+        public void NoBallWithFourOffTheBat_OnlyThePenaltyCountsAsANoBall()
+        {
+            var deliveries = new[]
+            {
+                NoBall(batRuns: 4)
+            };
+
+            var state = InningsCalculator.Calculate(deliveries, maxOvers: 20);
+
+            Assert.Equal(1, state.NoBalls);
+            Assert.Equal(5, state.TotalRuns);
+        }
+
 
     }
 
